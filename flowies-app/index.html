@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Flowies - Send beautiful digital bouquets with heartfelt messages">
+    <meta name="theme-color" content="#F5F5DC">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Flowies - Digital Love Language">
+    <meta property="og:description" content="You've received a beautiful digital bouquet!">
+    <meta property="og:type" content="website">
+    
+    <title>Flowies - Digital Love Language</title>
+    
+    <!-- Google Fonts - VT323 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="public/css/style.css">
+</head>
+<body>
+    <!-- Screen 1: Homepage -->
+    <div id="homepage" class="screen active" role="main">
+        <div class="container">
+            <img src="public/assets/logo.png" alt="Flowies Logo" class="logo" aria-label="Flowies - Digital Love Language">
+            
+            <h1 class="tagline" aria-label="digital love language">digital love language</h1>
+            
+            <button class="btn-primary" onclick="goToCreator()" aria-label="Create your bouquet">
+                MAKE YOUR BOUQUET
+            </button>
+            
+            <footer class="footer">
+                from <a href="https://www.instagram.com/prod.tdy/" target="_blank" rel="noopener noreferrer" aria-label="Visit prod.tdy on Instagram">@prod.tdy</a>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Screen 2: Flower Selection -->
+    <div id="creation" class="screen" role="main">
+        <div class="container">
+            <img src="public/assets/logo.png" alt="Flowies Logo" class="logo-small">
+            
+            <h2 class="section-title">CHOOSE YOUR FLOWER!</h2>
+            
+            <div class="flower-grid" role="list" aria-label="Flower selection">
+                <div class="flower-option" data-flower="1" onclick="toggleFlower(this)" role="listitem" tabindex="0" aria-label="Yellow flower">
+                    <img src="public/flowers/1.png" alt="Yellow flower" loading="lazy">
+                </div>
+                <div class="flower-option" data-flower="2" onclick="toggleFlower(this)" role="listitem" tabindex="0" aria-label="Pink simple flower">
+                    <img src="public/flowers/2.png" alt="Pink simple flower" loading="lazy">
+                </div>
+                <div class="flower-option" data-flower="3" onclick="toggleFlower(this)" role="listitem" tabindex="0" aria-label="Peach carnation">
+                    <img src="public/flowers/3.png" alt="Peach carnation" loading="lazy">
+                </div>
+                <div class="flower-option" data-flower="4" onclick="toggleFlower(this)" role="listitem" tabindex="0" aria-label="Pink rose">
+                    <img src="public/flowers/4.png" alt="Pink rose" loading="lazy">
+                </div>
+                <div class="flower-option" data-flower="5" onclick="toggleFlower(this)" role="listitem" tabindex="0" aria-label="White peony">
+                    <img src="public/flowers/5.png" alt="White peony" loading="lazy">
+                </div>
+                <div class="flower-option" data-flower="6" onclick="toggleFlower(this)" role="listitem" tabindex="0" aria-label="White gardenia">
+                    <img src="public/flowers/6.png" alt="White gardenia" loading="lazy">
+                </div>
+                <div class="flower-option" data-flower="7" onclick="toggleFlower(this)" role="listitem" tabindex="0" aria-label="Red poppy">
+                    <img src="public/flowers/7.png" alt="Red poppy" loading="lazy">
+                </div>
+            </div>
+            
+            <div class="selection-counter" role="status" aria-live="polite">
+                <span id="flowerCount">0</span>/5
+            </div>
+            
+            <button class="btn-primary" id="doneBtn1" onclick="goToPreview()" disabled aria-label="Continue to preview">
+                DONE &lt;3
+            </button>
+            
+            <footer class="footer">
+                from <a href="https://www.instagram.com/prod.tdy/" target="_blank" rel="noopener noreferrer">@prod.tdy</a>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Screen 3: Preview & Shuffle -->
+    <div id="preview" class="screen" role="main">
+        <div class="container">
+            <img src="public/assets/logo.png" alt="Flowies Logo" class="logo-small">
+            
+            <h2 class="section-title">YOUR BOUQUET</h2>
+            
+            <div class="bouquet-container" role="img" aria-label="Your bouquet preview">
+                <div id="bouquetDisplay" class="bouquet-display">
+                    <!-- Stem base -->
+                    <img src="public/assets/stem.png" alt="" class="stem-base" aria-hidden="true">
+                    <!-- Flowers will be positioned here -->
+                </div>
+            </div>
+            
+            <div class="button-row">
+                <button class="btn-secondary" onclick="shuffleArrangement()" aria-label="Shuffle arrangement">
+                    SHUFFLE
+                </button>
+                <button class="btn-primary" onclick="goToLetter()" aria-label="Continue to write message">
+                    DONE &lt;3
+                </button>
+            </div>
+            
+            <footer class="footer">
+                from <a href="https://www.instagram.com/prod.tdy/" target="_blank" rel="noopener noreferrer">@prod.tdy</a>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Screen 4: Letter Writing -->
+    <div id="letter" class="screen" role="main">
+        <div class="container">
+            <img src="public/assets/logo.png" alt="Flowies Logo" class="logo-small">
+            
+            <h2 class="section-title">LETTER</h2>
+            
+            <div class="letter-box">
+                <div class="letter-content">
+                    <label for="recipientName" class="sr-only">Recipient name</label>
+                    <div class="letter-greeting">
+                        dear <input type="text" id="recipientName" placeholder="(name)" maxlength="30" aria-label="Recipient name" required>,
+                    </div>
+                    
+                    <label for="messageText" class="sr-only">Your message</label>
+                    <textarea 
+                        id="messageText" 
+                        placeholder="this space all yours but there is word limit so keep it real and let your loved ones feel loved <3"
+                        maxlength="300"
+                        aria-label="Your message"
+                        aria-describedby="wordCount"
+                        required
+                    ></textarea>
+                    
+                    <div class="letter-signature">
+                        <label for="senderName" class="sr-only">Your name</label>
+                        from <input type="text" id="senderName" placeholder="(name)" maxlength="30" aria-label="Your name" required>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="wordCount" class="word-counter" role="status" aria-live="polite">
+                <span id="wordCountNum">0</span> / 60 words
+            </div>
+            
+            <button class="btn-primary" id="doneBtn2" onclick="generateBouquet()" aria-label="Generate and share bouquet">
+                DONE &lt;3
+            </button>
+            
+            <footer class="footer">
+                from <a href="https://www.instagram.com/prod.tdy/" target="_blank" rel="noopener noreferrer">@prod.tdy</a>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Screen 5: Share -->
+    <div id="share" class="screen" role="main">
+        <div class="container">
+            <img src="public/assets/logo.png" alt="Flowies Logo" class="logo-small">
+            
+            <h2 class="section-title">YOUR BOUQUET IS<br>READY! 💐</h2>
+            
+            <div class="mini-bouquet" id="shareBouquet" role="img" aria-label="Your bouquet preview">
+                <!-- Mini version of bouquet -->
+            </div>
+            
+            <div class="link-box">
+                <label for="shareLink" class="sr-only">Shareable link</label>
+                <input type="text" id="shareLink" readonly aria-label="Shareable link">
+                <button class="btn-copy" onclick="copyLink()" aria-label="Copy link to clipboard">
+                    COPY LINK
+                </button>
+            </div>
+            
+            <div class="share-label">SHARE VIA</div>
+            
+            <div class="share-buttons">
+                <button class="btn-share" onclick="shareWhatsApp()" aria-label="Share via WhatsApp">
+                    WhatsApp
+                </button>
+                <button class="btn-share" onclick="shareSMS()" aria-label="Share via SMS">
+                    SMS
+                </button>
+                <button class="btn-share" onclick="shareEmail()" aria-label="Share via Email">
+                    Email
+                </button>
+            </div>
+            
+            <button class="btn-primary" onclick="resetApp()" aria-label="Create another bouquet">
+                DONE &lt;3
+            </button>
+            
+            <footer class="footer">
+                from <a href="https://www.instagram.com/prod.tdy/" target="_blank" rel="noopener noreferrer">@prod.tdy</a>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Screen 6: Recipient Landing -->
+    <div id="recipient-landing" class="screen" role="main">
+        <div class="container">
+            <img src="public/assets/logo.png" alt="Flowies Logo" class="logo">
+            
+            <h2 class="section-title recipient-title">
+                YOU'VE RECEIVED A<br>BOUQUET! 💐
+            </h2>
+            
+            <p class="from-text">from <span id="senderNameDisplay" class="sender-name"></span></p>
+            
+            <button class="btn-primary" onclick="revealBouquet()" aria-label="Open your gift">
+                OPEN GIFT &lt;3
+            </button>
+            
+            <footer class="footer">
+                from <a href="https://www.instagram.com/prod.tdy/" target="_blank" rel="noopener noreferrer">@prod.tdy</a>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Screen 7: Recipient View -->
+    <div id="recipient-view" class="screen" role="main">
+        <div class="container">
+            <img src="public/assets/logo.png" alt="Flowies Logo" class="logo-small">
+            
+            <div class="bouquet-container-large" role="img" aria-label="Your received bouquet">
+                <div id="recipientBouquet" class="bouquet-display-large">
+                    <!-- Bouquet will render here -->
+                </div>
+            </div>
+            
+            <div class="letter-box received-letter">
+                <div class="letter-content">
+                    <div class="letter-greeting">
+                        dear <span id="recipientNameDisplay"></span>,
+                    </div>
+                    
+                    <div class="message-display" id="messageDisplay"></div>
+                    
+                    <div class="letter-signature">
+                        from <span id="senderNameDisplay2"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="goToHomepage()" aria-label="Create your own bouquet">
+                MAKE YOUR OWN
+            </button>
+            
+            <footer class="footer">
+                from <a href="https://www.instagram.com/prod.tdy/" target="_blank" rel="noopener noreferrer">@prod.tdy</a>
+            </footer>
+        </div>
+    </div>
+
+    <script src="public/js/app.js"></script>
+</body>
+</html>
